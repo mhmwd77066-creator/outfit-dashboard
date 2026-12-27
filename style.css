@@ -1,0 +1,210 @@
+/* الألوان الأساسية - براند Outfit / البوب */
+:root {
+    --pop-blue: #1a365d;
+    --pop-cream: #fdfaf5;
+    --pop-gold: #c5a059;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --gray-light: #f1f5f9;
+}
+
+/* التنسيق العام */
+* {
+    box-sizing: border-box;
+}
+
+body { 
+    background-color: var(--pop-cream); 
+    color: var(--pop-blue); 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    direction: rtl; 
+    padding: 20px; 
+    margin: 0;
+}
+
+.main-container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+}
+
+.main-title { 
+    text-align: center; 
+    border-bottom: 3px solid var(--pop-gold); 
+    display: table; 
+    margin: 0 auto 30px; 
+    padding-bottom: 10px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* الكروت والتخطيط الشبكي */
+.dashboard-grid { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 15px; 
+    margin-bottom: 25px; 
+}
+
+.card { 
+    flex: 1; 
+    min-width: 280px; 
+    background: white; 
+    padding: 20px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    border-top: 5px solid var(--pop-gold);
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/* المدخلات والقوائم */
+input, select { 
+    width: 100%; 
+    padding: 10px 12px; 
+    margin-bottom: 12px; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    background: var(--gray-light);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: var(--pop-gold);
+    background: #fff;
+}
+
+/* الأزرار */
+button { 
+    width: 100%; 
+    padding: 12px; 
+    border: none; 
+    border-radius: 8px; 
+    font-weight: bold; 
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer; 
+    transition: all 0.3s ease;
+}
+
+button:hover { 
+    opacity: 0.9; 
+    transform: translateY(-1px); 
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.btn-primary { background: var(--pop-blue); color: white; }
+.btn-inventory { background: var(--pop-gold); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-archive { background: #2c3e50; color: white; }
+.btn-new-week { background: #3498db; color: white; }
+.btn-excel { background: #27ae60; color: white; }
+
+/* شريط الملخص */
+.summary-bar { 
+    display: flex; 
+    justify-content: space-around; 
+    background: var(--pop-blue); 
+    color: white; 
+    padding: 20px; 
+    border-radius: 12px; 
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profit-highlight { color: var(--success); font-weight: bold; }
+
+/* الجداول والأقسام الشهرية */
+.week-section { 
+    background: white; 
+    margin-top: 20px; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+}
+
+.week-title { 
+    background: var(--pop-blue); 
+    color: white; 
+    padding: 12px 15px; 
+    text-align: center; 
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #eee; padding: 12px; text-align: center; }
+th { background: #f8fafc; font-size: 14px; color: var(--pop-blue); }
+
+td[contenteditable="true"]:hover {
+    background: #fdf6e3;
+    cursor: pointer;
+}
+
+/* سجل الأيام والعمليات */
+.day-card {
+    margin-bottom: 15px; 
+    border: 1px solid #e2e8f0; 
+    background: #fff; 
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.day-card button {
+    width: auto;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* قسم الأرشيف المطور */
+.archive-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.archive-item button {
+    width: auto;
+    padding: 6px 12px;
+    margin-right: 5px;
+}
+
+/* الأكشن (الأزرار العلوية) */
+.actions {
+    margin-bottom: 20px;
+}
+
+/* أنيميشن */
+.fade-in { animation: fadeIn 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* التجاوب مع شاشات الموبايل */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .dashboard-grid { flex-direction: column; }
+    .summary-bar { flex-direction: column; text-align: center; gap: 12px; }
+    .actions { grid-template-columns: 1fr !important; }
+    .archive-item { flex-direction: column; gap: 10px; text-align: center; }
+}

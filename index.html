@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUT FiT Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="main-container fade-in">
+        <h1 id="currentMonthTitle" class="main-title">OUT FiT | إدارة الأرباح الشهري</h1>
+
+        <!-- شريط الأزرار العلوية -->
+        <div class="top-controls" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            <button onclick="togglePrivacy()" style="background: #8e44ad; color: white; width: auto;">👁️ إظهار/إخفاء الأرقام</button>
+            <button onclick="finishDay()" style="background: #e67e22; color: white; width: auto;">📅 فتح يوم جديد</button>
+            <button onclick="startNewMonth()" style="background: #2980b9; color: white; width: auto;">🔄 بدء شهر جديد والتقفيل</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card sale-card">
+                <h3>🛒 تسجيل عملية بيع جديدة</h3>
+                <label>المنتج من المخزن</label>
+                <select id="saleItemSelect"><option value="">اختر المنتج...</option></select>
+                <label>سعر البيع</label>
+                <input type="number" id="salePrice" placeholder="0.00">
+                <label>الكمية المباعة</label>
+                <input type="number" id="saleQty" value="1">
+                <label>اسم العميل (ليظهر في الرسالة)</label>
+                <input type="text" id="clientName" placeholder="مثال: أحمد">
+                <label>رقم هاتف العميل (واتساب الترحيب)</label>
+                <input type="text" id="clientPhone" placeholder="01xxxxxxxxx">
+                <button onclick="makeSale()" class="btn-primary" style="background: #27ae60;">تأكيد عملية البيع 💸</button>
+            </div>
+
+            <!-- كارت المرتجع -->
+            <div class="card return-card" style="border-top-color: #9b59b6;">
+                <h3>🔄 استرجاع منتج (مرتجع)</h3>
+                <label>المنتج المسترجع</label>
+                <select id="returnItemSelect"><option value="">اختر المنتج المسترجع...</option></select>
+                <label>سعر الترجيع (المبلغ اللي هيتخصم من الخزنة)</label>
+                <input type="number" id="returnPrice" placeholder="0.00">
+                <label>الكمية المسترجعة</label>
+                <input type="number" id="returnQty" value="1">
+                <button onclick="makeReturn()" style="background: #8e44ad; color: white; margin-top: 15px;">تأكيد إرجاع البضاعة وخصم الفلوس ↩️</button>
+            </div>
+
+            <div class="card inventory-card">
+                <h3>📦 إضافة بضاعة جديدة للمخزن</h3>
+                <label>اسم المنتج</label>
+                <input type="text" id="itemName" placeholder="مثال: تيشرت أوفر سايز أسود">
+                <label>سعر التكلفة (جملة)</label>
+                <input type="number" id="itemCost" placeholder="0.00">
+                <label>الكمية المتوفرة</label>
+                <input type="number" id="itemQty" placeholder="1">
+                <button onclick="addToInventory()" class="btn-inventory">إضافة للمخزن ➕</button>
+            </div>
+
+            <div class="card expense-card">
+                <h3>💸 تسجيل مصاريف عامة / إضافية</h3>
+                <label>البيان / نوع المصاريف</label>
+                <input type="text" id="expName" placeholder="مثال: مصاريف شحن، إيجار، إعلانات">
+                <label>المبلغ المدفوع</label>
+                <input type="number" id="expPrice" placeholder="0.00">
+                <button onclick="addExpense()" class="btn-danger">تسجيل المصاريف 💸</button>
+            </div>
+        </div>
+
+        <div class="summary-bar" style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <div class="summary-item">إجمالي المبيعات: <span id="totalSales" class="privacy-target">0</span> ج.م</div>
+            <div class="summary-item">إجمالي المصاريف: <span id="totalExp" class="privacy-target">0</span> ج.م</div>
+            <div class="summary-item profit-highlight">صافي الأرباح: <span id="netProfit" class="privacy-target">0</span> ج.م</div>
+            <div class="summary-item" style="background: #27ae60; color: white;">📦 قيمة البضاعة بالمخزن (جملة): <span id="totalInventoryValue" class="privacy-target">0</span> ج.م</div>
+        </div>
+
+        <div class="actions" style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button onclick="archiveMonth()" class="btn-archive" style="background: #2c3e50;">🔒 تقفيل الشهر نهائياً</button>
+            <button onclick="exportToExcel()" class="btn-excel">📥 تحميل إكسيل</button>
+        </div>
+
+        <div class="week-section">
+            <div class="week-title">📅 سجل العمليات اليومية</div>
+            <div id="daysLogContainer"></div>
+        </div>
+            <div class="week-title">📦 بضائع المخزن الحالي وجردها</div>
+            <table id="inventoryTable">
+                <thead><tr><th>اسم المنتج</th><th>التكلفة (جملة)</th><th>الكمية المتوفرة</th><th>إجراءات</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div id="archiveSection" class="week-section">
+            <div class="week-title" style="background: #64748b;">🗄️ أرشيف الشهور السابقة</div>
+            <div id="archiveContainer"></div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
